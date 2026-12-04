@@ -5,145 +5,31 @@ on:
     branches: [main]
   pull_request:
   merge_group:
-  workflow_dispatch:
   schedule:
-  # Run weekly on Monday at 12:00 PM UTC
   - cron: "0 12 * * 1"
-
-permissions:
-  contents: read
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  FORCE_COLOR: 1
-  # renovate: datasource=pypi depName=prek
-  PREK_VERSION: 0.4.12
-  # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.13.1
-  # renovate: datasource=pypi depName=tox
-  TOX_VERSION: 4.67.0
-  # renovate: datasource=pypi depName=tox-uv
-  TOX_UV_VERSION: 1.37.0
+permissions: {}
 
 jobs:
-  files-changed:
-    name: Detect file changes
-    runs-on: ubuntu-26.04
-    outputs:
-      runtime: ${{ steps.changes.outputs.runtime }}
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-      id: changes
-      with:
-        filters: |
-          runtime:
-            - 'tap_honeybadger/**'
-            - 'tests/**'
-            - 'pyproject.toml'
-            - 'uv.lock'
-            - '.github/workflows/test.yaml'
-            - '.python-version'
-
-  build-package:
-    name: Build & verify package
-    needs: files-changed
-    if: ${{ needs.files-changed.outputs.runtime == 'true' }}
-    runs-on: ubuntu-26.04
-    outputs:
-      supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@2abe76da66d0a6a4a227101f9348ee855797cfa5 # v3.0.1
-        id: baipp
-
-  test:
-    name: Test
-    runs-on: ubuntu-26.04
-    needs: build-package
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        python-version: ${{ fromJson(needs.build-package.outputs.supported-python-versions) }}
-
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
-      with:
-        python-version: ${{ matrix.python-version }}
-        version: ${{ env.UV_VERSION }}
-    - name: Run tests
-      env:
-        TAP_HONEYBADGER_AUTH_TOKEN: ${{ secrets.TAP_HONEYBADGER_AUTH_TOKEN }}
-        MATRIX_PYTHON_VERSION: ${{ matrix.python-version }}
-      run: >
-        uvx
-        --with tox-uv=="${TOX_UV_VERSION}"
-        --with tox=="${TOX_VERSION}"
-        tox -e "${MATRIX_PYTHON_VERSION}"
-
-  static:
-    name: Static Analysis
-    needs: files-changed
-    if: ${{ needs.files-changed.outputs.runtime == 'true' }}
-    runs-on: ubuntu-26.04
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
-      with:
-        version: ${{ env.UV_VERSION }}
-    - name: Install tools
-      run: >
-          uv tool install
-          --managed-python
-          --with tox-uv=="${TOX_UV_VERSION}"
-          --with tox=="${TOX_VERSION}"
-          tox
-    - name: Static Analysis
-      run: tox -m check
-
-  pre-commit:
-    name: pre-commit hooks
-    runs-on: ubuntu-26.04
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-
-    - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
-      with:
-        version: ${{ env.UV_VERSION }}
-
-    - run: >
-        uvx
-        --with prek=="${PREK_VERSION}"
-        prek run --show-diff-on-failure --all-files
-
   ci:
-    name: CI required checks
-    if: always()
-    needs:
-    - build-package
-    - test
-    - static
-    - pre-commit
-    runs-on: ubuntu-26.04
-    steps:
-    - name: Decide whether the needed jobs succeeded or failed
-      uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
-      with:
-        jobs: ${{ toJSON(needs) }}
-        allowed-skips: build-package,test,static
+    uses: reservoir-data/actions/.github/workflows/test-python.yml@v0.0.1a2
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      pre-commit: true
+      lint-args: -m check
+      runtime-paths: |
+        tap_honeybadger/**
+        tests/**
+        pyproject.toml
+        uv.lock
+        .github/workflows/**
+    secrets:
+      test-env: |
+        TAP_HONEYBADGER_AUTH_TOKEN=${{ secrets.TAP_HONEYBADGER_AUTH_TOKEN }}
