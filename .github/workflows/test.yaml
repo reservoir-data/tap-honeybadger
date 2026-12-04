@@ -24,12 +24,6 @@ jobs:
     with:
       pre-commit: true
       lint-args: -m check
-      runtime-paths: |
-        tap_honeybadger/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_HONEYBADGER_AUTH_TOKEN=${{ secrets.TAP_HONEYBADGER_AUTH_TOKEN }}

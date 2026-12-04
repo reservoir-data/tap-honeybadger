@@ -135,7 +135,7 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src" ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 base_python_file = [ ".python-version" ]
@@ -143,8 +143,8 @@ base_python_file = [ ".python-version" ]
 description = "type checks with mypy and ty"
 dependency_groups = [ "testing", "typing" ]
 commands = [
-  [ "mypy", "tap_honeybadger", "tests" ],
-  [ "ty", "check", "tap_honeybadger", "tests" ],
+  [ "mypy", "src", "tests" ],
+  [ "ty", "check", "src", "tests" ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]
