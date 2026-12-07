@@ -19,8 +19,25 @@ TestTapHoneybadger = get_tap_test_class(
     suite_config=SuiteConfig(
         max_records_limit=10,
         ignore_no_records_for_streams=[
-            "faults",
-            "teams",  # Not available in the Developer plan
+            # The test account has none of these. The test suite seeds faults,
+            # notices, affected users and deploys (see conftest.py)
+            "account_invitations",
+            "comments",
+            "sites",
+            "uptime_checks",
+            "outages",
+            "check_ins",
+            "check_in_events",
+            "integrations",
+            "dashboards",
+            "alarms",
+            "alarm_history",
+            "teams",
+            "team_members",
+            "team_invitations",
+            "status_pages",
+            "status_page_incidents",
+            "incident_updates",
         ],
     ),
 )

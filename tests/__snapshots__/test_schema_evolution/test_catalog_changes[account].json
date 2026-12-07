@@ -1,0 +1,170 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "email"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "active"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "parked"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A Honeybadger account",
+    "properties": {
+      "active": {
+        "description": "Whether the account is active",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the account was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "description": "Primary account email",
+        "format": "email",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Account name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "parked": {
+        "description": "Whether the account is parked (temporarily inactive)",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "active",
+      "links",
+      "name",
+      "email",
+      "parked",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "account",
+  "tap_stream_id": "account"
+}

@@ -1,0 +1,88 @@
+{
+  "key_properties": [
+    "project_id",
+    "fault_id",
+    "user"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "user"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "fault_id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "project_id",
+          "fault_id",
+          "user"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A user affected by a fault, and how many times",
+    "properties": {
+      "count": {
+        "description": "How many times this user was seen on the fault",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "fault_id": {
+        "type": "string"
+      },
+      "project_id": {
+        "type": "string"
+      },
+      "user": {
+        "description": "The affected user exactly as the reporting client identified them: not a Honeybadger user ID, and not necessarily an email.\n",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user",
+      "count"
+    ],
+    "type": "object"
+  },
+  "stream": "affected_users",
+  "tap_stream_id": "affected_users"
+}

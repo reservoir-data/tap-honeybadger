@@ -1,0 +1,455 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "type"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "active"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "events"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "site_ids"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "check_in_ids"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "excluded_environments"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "included_environments"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "filters"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "alarm_alert_ids"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "alarm_ok_ids"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "threshold"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "rate"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "notification_limit"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "connected"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "config"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "error"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "error_reason"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A notification integration",
+    "properties": {
+      "active": {
+        "description": "Whether to use the integration. An OAuth integration that isn't `connected` sends nothing until it is.\n",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "alarm_alert_ids": {
+        "description": "IDs of alarms whose alert events this integration receives",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "alarm_ok_ids": {
+        "description": "IDs of alarms whose recovery events this integration receives",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "check_in_ids": {
+        "description": "Check-ins whose events this integration receives. null means every check-in in the project, including ones added later.\n",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "config": {
+        "additionalProperties": true,
+        "description": "The type's settings, one IntegrationConfig<Type> per `type`. Unset settings are null. Write-only secrets are never returned. Other settings are, including webhook URLs, which can contain credentials.\n",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "connected": {
+        "description": "Present on OAuth integrations (Slack, GitHub, GitLab, Bitbucket, Jira Cloud, Asana, Intercom and the like) and WebSocket integrations. On an OAuth integration it says whether the integration is authenticated, which someone does in the web UI at `links.web`. Separate from `active`: an active integration that isn't connected sends nothing until it is, and connecting doesn't change `active`. GitHub authenticates through the GitHub App: the app is installed on the repo, and the installation is attached when someone with access to it saves the integration. A creator who signed in to Honeybadger with GitHub is connected on create. On a WebSocket integration it says whether a client checked in within the last two minutes.\n",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the integration was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "error": {
+        "description": "Set when a delivery fails in a way that stops the integration; `error_reason` says why. The integration sends nothing while it's set. A successful update clears it.\n",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "error_reason": {
+        "description": "Reason for the error state, if any",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "events": {
+        "description": "Events this integration notifies on",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "excluded_environments": {
+        "description": "Errors from these environments never notify through this integration. Takes precedence over `included_environments`.",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "filters": {
+        "description": "An ordered list. Each event that has a filter notifies only for errors matching its query.\n",
+        "items": {
+          "description": "Only errors matching `query` notify for `event`.",
+          "properties": {
+            "event": {
+              "description": "An event a filter applies to, or `all` for every event.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "query": {
+              "description": "An error search query, as in the Errors search box.",
+              "minLength": 1,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "event",
+            "query"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "included_environments": {
+        "description": "When non-empty, only errors from these environments notify through this integration.",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "notification_limit": {
+        "description": "Maximum notifications in a 10-minute window before flood control",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this integration belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rate": {
+        "description": "Period the `rate_exceeded` threshold counts over: `min` a minute, `hour` an hour, `wday` a day (24 hours, not a weekday), `week` a week.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "site_ids": {
+        "description": "Sites whose up and down events this integration receives. null means every site in the project, including ones added later.\n",
+        "items": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "threshold": {
+        "description": "Occurrence threshold before `rate_exceeded` fires",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "type": {
+        "description": "Integration type",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "type",
+      "active",
+      "rate",
+      "threshold",
+      "notification_limit",
+      "filters",
+      "links",
+      "events",
+      "site_ids",
+      "check_in_ids",
+      "excluded_environments",
+      "included_environments",
+      "alarm_alert_ids",
+      "alarm_ok_ids",
+      "created_at",
+      "config"
+    ],
+    "type": "object"
+  },
+  "stream": "integrations",
+  "tap_stream_id": "integrations"
+}

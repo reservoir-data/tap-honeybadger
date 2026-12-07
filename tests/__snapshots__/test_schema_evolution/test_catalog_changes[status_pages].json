@@ -1,0 +1,553 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "account_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "domain"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features",
+        "properties",
+        "home_link"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features",
+        "properties",
+        "up_caption"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features",
+        "properties",
+        "down_caption"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features",
+        "properties",
+        "mixed_caption"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "features",
+        "properties",
+        "custom_css"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "hide_branding"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "password_protected"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "username"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "incidents_enabled"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "search_engine_indexing_disabled"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message_enabled"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message_title"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message_body"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "google_analytics_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "domain_verified_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "sites"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "check_ins"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A public status page. Readable and deletable after the plan loses status pages; creating and editing need the feature.\n",
+    "properties": {
+      "account_id": {
+        "description": "ID of the account this status page belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "check_ins": {
+        "description": "Check-ins displayed on the status page. An ordered list; the order is the order on the page.",
+        "items": {
+          "description": "A check-in listed on a status page.",
+          "properties": {
+            "check_in_id": {
+              "description": "ID of the check-in",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "description": "Description shown on the status page",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "display_name": {
+              "description": "Display name on the status page",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "check_in_id",
+            "display_name",
+            "description"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the status page was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "domain": {
+        "description": "Custom domain for the status page",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "domain_verified_at": {
+        "description": "When the custom domain was verified",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "features": {
+        "additionalProperties": false,
+        "description": "Presentation copy and styling. Replaced whole by an update. A key that was never set is absent from a read; one sent as null reads back as null.\n",
+        "properties": {
+          "custom_css": {
+            "description": "CSS added to the page after its own styles.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "down_caption": {
+            "description": "Text shown when every check is down. Unset, the page says \"All systems are experiencing issues\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "home_link": {
+            "description": "URL the page header links to, usually your own site.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mixed_caption": {
+            "description": "Text shown when only some checks are down. Unset, the page says \"Some systems are experiencing issues\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "up_caption": {
+            "description": "Text shown when every check is up. Unset, the page says \"All systems are operational\".",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "google_analytics_id": {
+        "description": "The page's Google Analytics measurement ID",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hide_branding": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "incidents_enabled": {
+        "description": "Whether the page shows incidents",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "message_body": {
+        "description": "The message banner's text",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "message_enabled": {
+        "description": "Whether the message banner shows",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "message_title": {
+        "description": "The message banner's title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Status page name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "password_protected": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "search_engine_indexing_disabled": {
+        "description": "Whether search engines are asked not to index the page",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "sites": {
+        "description": "Uptime sites displayed on the status page. An ordered list; the order is the order on the page.",
+        "items": {
+          "description": "A site listed on a status page.",
+          "properties": {
+            "description": {
+              "description": "Description shown on the status page",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "display_name": {
+              "description": "Display name on the status page",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "site_id": {
+              "description": "Identifier of the site",
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "site_id",
+            "display_name",
+            "description"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "url": {
+        "description": "URL of the status page",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "username": {
+        "description": "Basic-auth user when password protected. The password is never returned.",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "account_id",
+      "name",
+      "url",
+      "features",
+      "hide_branding",
+      "password_protected",
+      "username",
+      "links",
+      "domain",
+      "created_at",
+      "domain_verified_at",
+      "sites",
+      "check_ins",
+      "incidents_enabled",
+      "search_engine_indexing_disabled",
+      "message_enabled",
+      "message_title",
+      "message_body",
+      "google_analytics_id"
+    ],
+    "type": "object"
+  },
+  "stream": "status_pages",
+  "tap_stream_id": "status_pages"
+}

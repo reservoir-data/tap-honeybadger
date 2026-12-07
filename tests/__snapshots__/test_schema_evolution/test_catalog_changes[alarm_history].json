@@ -1,0 +1,147 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "alarm_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "alarm_version_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "status"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "evaluation_started_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "evaluation_result"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "One alarm state change",
+    "properties": {
+      "alarm_id": {
+        "description": "The alarm's ID",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "alarm_version_id": {
+        "description": "The version of the alarm that was evaluated. Editing an alarm creates a new version, and history spans every version.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the change was recorded",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "evaluation_result": {
+        "description": "The value the trigger compared against its threshold",
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "evaluation_started_at": {
+        "description": "Start of the window whose evaluation caused the change",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "status": {
+        "description": "The state the alarm entered",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "alarm_id",
+      "alarm_version_id",
+      "status",
+      "created_at",
+      "evaluation_started_at",
+      "evaluation_result"
+    ],
+    "type": "object"
+  },
+  "stream": "alarm_history",
+  "tap_stream_id": "alarm_history"
+}

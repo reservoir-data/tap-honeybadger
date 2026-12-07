@@ -1,0 +1,193 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "incident_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "status"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "severity"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "start_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "should_notify"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "notified_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "updated_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An update to a status page incident. The incident's prose lives here, and its `current_status`, `current_severity` and `closed_at` are derived from its updates.",
+    "properties": {
+      "created_at": {
+        "description": "When the update was posted",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "incident_id": {
+        "description": "ID of the incident",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "message": {
+        "description": "The update's prose",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "notified_at": {
+        "description": "When the announcement was sent",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "severity": {
+        "description": "An incident's severity.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "should_notify": {
+        "description": "Whether the update is announced on the status page's connected accounts",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "start_at": {
+        "description": "When the update takes effect. A future time schedules it.",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "description": "An incident's status.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updated_at": {
+        "description": "When the update was last changed",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "incident_id",
+      "status",
+      "severity"
+    ],
+    "type": "object"
+  },
+  "stream": "incident_updates",
+  "tap_stream_id": "incident_updates"
+}

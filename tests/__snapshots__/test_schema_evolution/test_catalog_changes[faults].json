@@ -1,0 +1,672 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "klass"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "component"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "action"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "environment"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "resolved"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "ignored"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "notices_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "comments_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "tags"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "assignee_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "snoozed"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "assignee"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "assignee",
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "assignee",
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "assignee",
+        "properties",
+        "email"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "environment"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "revision"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "repository"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "local_username"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_deploy",
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "tickets"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "resolve_on_deploy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "recording_paused_until"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A unique error fingerprint (fault)",
+    "properties": {
+      "action": {
+        "description": "Action where the error occurred",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "assignee": {
+        "description": "User assigned to this fault",
+        "properties": {
+          "email": {
+            "description": "Email of the assignee",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the assignee",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the assignee",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "assignee_id": {
+        "description": "Same as `assignee.id`. Written by PATCH or POST …/assign.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "comments_count": {
+        "description": "Number of comments on this fault",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "component": {
+        "description": "Component where the error occurred",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the fault was first reported",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "environment": {
+        "description": "Environment name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "ignored": {
+        "description": "Whether the fault is ignored",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "klass": {
+        "description": "Error class name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "last_notice_at": {
+        "description": "When the last notice was received",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "last_notice_deploy": {
+        "description": "A deploy event",
+        "properties": {
+          "created_at": {
+            "description": "When the deploy was recorded",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment": {
+            "description": "Deploy environment; null when the deploy named none",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "links": {
+            "description": "Links into the Honeybadger web UI",
+            "properties": {
+              "web": {
+                "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+                "format": "uri",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "web"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "local_username": {
+            "description": "Username of the person who triggered the deploy",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "ID of the project this deploy belongs to",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repository": {
+            "description": "Source control repository",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "description": "Source control revision",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "environment",
+          "revision",
+          "repository",
+          "local_username",
+          "created_at",
+          "links"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "message": {
+        "description": "Error message",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "notices_count": {
+        "description": "Total number of notices for this fault",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this fault belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "recording_paused_until": {
+        "description": "When a recording pause ends; null when recording is not paused. Absent for a fault on an inactive project.\n",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "resolve_on_deploy": {
+        "description": "Whether this fault is waiting to be resolved by the next recorded deploy. Absent for a fault on an inactive project.\n",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "resolved": {
+        "description": "Whether the fault is resolved",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "snoozed": {
+        "description": "Whether a snooze is in effect now. A new snooze replaces any existing one.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "tags": {
+        "description": "Tags assigned to this fault",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "tickets": {
+        "description": "Issue tracker tickets linked to this fault",
+        "items": {
+          "properties": {
+            "integration_id": {
+              "description": "ID of the integration that created the ticket",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "description": "URL of the ticket",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "message",
+      "created_at",
+      "links"
+    ],
+    "type": "object"
+  },
+  "stream": "faults",
+  "tap_stream_id": "faults"
+}

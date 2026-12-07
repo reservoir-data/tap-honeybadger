@@ -1,0 +1,383 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "active"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "state"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_checked_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "match_type"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "match"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request_method"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "frequency"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "locations"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "validate_ssl"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request_headers"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request_body"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "outage_threshold"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "timeout"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A URL Honeybadger checks for uptime from several locations on a schedule, alerting when it goes down and when it recovers.\n",
+    "properties": {
+      "active": {
+        "description": "Whether monitoring is active. After 740 consecutive failed checks the server sets it to false.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the site was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "frequency": {
+        "description": "Minutes between checks. A value below the plan's floor is refused.",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "id": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "last_checked_at": {
+        "description": "When the site was last checked",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "locations": {
+        "description": "Locations checks run from. Unordered. [] means every location.",
+        "items": {
+          "description": "A location uptime checks run from.",
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "match": {
+        "description": "Value to match in the response",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "match_type": {
+        "description": "How a response is judged. `success`: any 2xx; `match` must be left out. `exact`: the response status code equals `match`. `include` / `exclude`: the body does / doesn't contain `match`. `jmespath`: `match` is a JMESPath expression evaluated against the JSON body; numbers in it use backticks, not quotes.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Display name for the site",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "outage_threshold": {
+        "description": "Number of failed checks before declaring an outage",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this site belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "request_body": {
+        "description": "Request body for POST/PUT checks",
+        "format": "password",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "request_headers": {
+        "additionalProperties": {
+          "format": "password",
+          "type": "string"
+        },
+        "description": "Custom headers sent with check requests, as header name to value; {} when there are none",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "request_method": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "description": "Current state of the site",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "timeout": {
+        "description": "The stored request timeout in seconds; null means the default, 30. On a plan without custom timeouts the default applies whatever is stored.\n",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "url": {
+        "description": "URL to monitor. Includes the scheme.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "validate_ssl": {
+        "description": "Whether to validate SSL certificates",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "name",
+      "url",
+      "active",
+      "links",
+      "state",
+      "last_checked_at",
+      "match_type",
+      "match",
+      "request_method",
+      "frequency",
+      "locations",
+      "validate_ssl",
+      "request_headers",
+      "request_body",
+      "outage_threshold",
+      "timeout",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "sites",
+  "tap_stream_id": "sites"
+}

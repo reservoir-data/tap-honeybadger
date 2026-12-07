@@ -1,0 +1,464 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "fault_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "environment"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "message"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request",
+        "properties",
+        "url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request",
+        "properties",
+        "component"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request",
+        "properties",
+        "action"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request",
+        "properties",
+        "params"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request",
+        "properties",
+        "session"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "context"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "backtrace"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "backtrace_mode"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "backtrace_total_frames"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "backtrace_truncated"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "request_fields_removed"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An individual error occurrence",
+    "properties": {
+      "backtrace": {
+        "description": "Stack trace frames, at most 20. Source-mapped by default; pass `unmapped=true` for the frames exactly as the client sent them.\n",
+        "items": {
+          "properties": {
+            "column": {
+              "description": "Column number. Usually present only on source-mapped frames.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "file": {
+              "description": "Path to the source file. Null when the notifier sent a backtrace entry that carried no file, or one that was not a frame at all.\n",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "in_app": {
+              "description": "Whether this frame is the project's own code rather than a framework, gem or dependency. Derived from the project root the notifier reported.\n",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "line": {
+              "description": "Line number within `file`. Null when the notifier sent a value that is not a line number, such as `(eval)`.\n",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "mapping": {
+              "description": "Whether this specific frame was resolved through a source map. Mapping is applied one frame at a time and falls back to the reported frame, so a source-mapped trace can contain reported frames. Always `reported` when `unmapped=true` was requested.\n",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "method": {
+              "description": "Name of the method or function. Null when the notifier omitted it, and routinely on source-mapped frames where the map carries no name for the position.\n",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "description": "Contiguous runs of source lines around the frame. Normally one block; a notifier-sent snippet with a gap produces one block per run. Empty when no source is available, when the notifier sent it in a shape other than a map of line number to content, or when no entry carried a usable line number. At most 25 lines in total.\n",
+              "items": {
+                "properties": {
+                  "first_line": {
+                    "description": "Line number of the first entry in `lines`.",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "lines": {
+                    "description": "Source lines in order. Each line is truncated to 1024 characters. Across all of a frame's blocks at most 25 lines are returned, chosen nearest the frame's own line so that line is always present when the notifier sent it.\n",
+                    "items": {
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "first_line",
+                  "lines"
+                ],
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "backtrace_mode": {
+        "description": "Which representation of the trace this response carries. `source_mapped` when a stored mapped trace was served, `reported` when the frames are as the client sent them — either because `unmapped=true` was requested or because no different mapped trace was stored.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "backtrace_total_frames": {
+        "description": "Total frames in the selected trace before the 20-frame limit was applied.\n",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "backtrace_truncated": {
+        "description": "Whether `backtrace` omits frames because of the 20-frame limit.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "context": {
+        "additionalProperties": true,
+        "description": "Custom context data sent with the notice",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the notice was received",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "environment": {
+        "description": "Environment name: the fault's environment, or the one the notice reported when the fault has none. Null when neither is set.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fault_id": {
+        "description": "ID of the fault this notice belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "description": "The notice's ID, a UUID that addresses it without its project or fault",
+        "format": "uuid",
+        "type": "string"
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "message": {
+        "description": "Error message. Null when the notifier reported none.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "request": {
+        "description": "Request details when the error occurred. Fields not reported are null.",
+        "properties": {
+          "action": {
+            "description": "Action name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "component": {
+            "description": "Controller or component name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "params": {
+            "description": "Request parameters",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "session": {
+            "description": "Session data",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Request URL",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "request_fields_removed": {
+        "description": "Names of `request` fields removed at ingest because the payload exceeded the size limit. Null when nothing was removed.\n",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "fault_id",
+      "project_id",
+      "message",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "notices",
+  "tap_stream_id": "notices"
+}

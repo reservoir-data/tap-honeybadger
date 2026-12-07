@@ -1,0 +1,93 @@
+{
+  "key_properties": [
+    "check_in_id",
+    "created_at"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "check_in_id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "state"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "payload"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "check_in_id",
+          "created_at"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A check-in event",
+    "properties": {
+      "check_in_id": {
+        "description": "ID of the check-in",
+        "type": "string"
+      },
+      "created_at": {
+        "description": "When the event occurred",
+        "format": "date-time",
+        "type": "string"
+      },
+      "payload": {
+        "description": "The payload reported with the check-in, as it was sent. Only retained on plans with advanced check-ins.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "description": "The state the check-in entered",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "check_in_id",
+      "state",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "check_in_events",
+  "tap_stream_id": "check_in_events"
+}
