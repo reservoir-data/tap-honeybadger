@@ -90,16 +90,15 @@ def test_retry_after_without_response() -> None:
 
 def test_next_page_request_follows_link(tap: TapHoneybadger) -> None:
     stream = Deploys(tap=tap)
-    first = stream.get_http_request(page=PageContext({"project_id": "Xk9mZp"}, None))
+    context = {"project_id": "Xk9mZp"}
+    first = stream.get_http_request(page=PageContext(context, None))
     assert first.url == "https://app.honeybadger.io/v3/projects/Xk9mZp/deploys"
     assert first.params == {"limit": 100}
 
     token = urlparse("/v3/projects/Xk9mZp/deploys?limit=100&before=abc")
-    second = stream.get_http_request(page=PageContext({"project_id": "Xk9mZp"}, token))
-    assert (
-        second.url == "https://app.honeybadger.io/v3/projects/Xk9mZp/deploys?limit=100&before=abc"
-    )
-    assert second.params == {}
+    second = stream.get_http_request(page=PageContext(context, token))
+    assert second.url == first.url
+    assert second.params == {"limit": "100", "before": "abc"}
 
 
 def test_offset_page_size(tap: TapHoneybadger) -> None:

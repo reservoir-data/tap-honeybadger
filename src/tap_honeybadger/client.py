@@ -9,7 +9,7 @@ import time
 from email.utils import parsedate_to_datetime
 from importlib import resources
 from typing import TYPE_CHECKING, Any, ClassVar, override
-from urllib.parse import ParseResult, urljoin
+from urllib.parse import ParseResult, parse_qsl
 
 from singer_sdk import OpenAPISchema, RESTStream
 from singer_sdk.authenticators import BearerTokenAuthenticator
@@ -20,7 +20,6 @@ if TYPE_CHECKING:
 
     import requests
     from singer_sdk.helpers.types import Context
-    from singer_sdk.streams.rest import HTTPRequest, PageContext
 
 DEFAULT_API_URL = "https://app.honeybadger.io/v3"
 PAGE_SIZE = 100
@@ -142,18 +141,13 @@ class HoneybadgerStream(RESTStream[ParseResult]):
         context: Context | None,
         next_page_token: ParseResult | None,
     ) -> dict[str, Any]:
+        params: dict[str, Any] = {}
         if self.page_size_param:
-            return {self.page_size_param: PAGE_SIZE}
-        return {}
-
-    @override
-    def get_http_request(self, *, page: PageContext[ParseResult]) -> HTTPRequest:
-        request = super().get_http_request(page=page)
-        if page.next_page_token:
-            # The link already carries every query parameter for the next page
-            request.url = urljoin(f"{self.url_base}/", page.next_page_token.geturl())
-            request.params = {}
-        return request
+            params[self.page_size_param] = PAGE_SIZE
+        if next_page_token:
+            # The link points at this stream's path, so only its query matters
+            params.update(parse_qsl(next_page_token.query))
+        return params
 
     @override
     def backoff_wait_generator(self) -> Generator[float, Any]:
