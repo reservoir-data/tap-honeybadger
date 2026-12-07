@@ -23,8 +23,12 @@ logger = logging.getLogger(__name__)
 pytest_plugins = "pytester"
 
 
-def _get(session: requests.Session, path: str) -> list[dict[str, str]]:
-    response = session.get(f"{DEFAULT_API_URL}{path}", timeout=TIMEOUT)
+def _get(
+    session: requests.Session,
+    path: str,
+    params: dict[str, int] | None = None,
+) -> list[dict[str, str]]:
+    response = session.get(f"{DEFAULT_API_URL}{path}", params=params, timeout=TIMEOUT)
     response.raise_for_status()
     data: list[dict[str, str]] = response.json()["data"]
     return data
@@ -32,8 +36,10 @@ def _get(session: requests.Session, path: str) -> list[dict[str, str]]:
 
 @pytest.fixture(scope="session", autouse=True)
 def seed_data() -> None:
-    """Report an error and a deployment so the fault and deploy streams have data.
+    """Report an error and a deployment, if the account has none yet.
 
+    This gives the fault and deploy streams data to test. It reports only what is
+    missing, so the data is seeded once, and again only if Honeybadger purges it.
     Honeybadger processes reports asynchronously, so they may only show up in the
     next test run.
     """
@@ -46,11 +52,16 @@ def seed_data() -> None:
         session.headers["Authorization"] = f"Bearer {token}"
         try:
             projects = _get(session, "/projects")
-            keys = (
-                _get(session, f"/projects/{projects[0]['id']}/ingestion_keys") if projects else []
-            )
+            if not projects:
+                return
+            project_path = f"/projects/{projects[0]['id']}"
+            has_faults = bool(_get(session, f"{project_path}/faults", {"per_page": 1}))
+            has_deploys = bool(_get(session, f"{project_path}/deploys", {"limit": 1}))
+            if has_faults and has_deploys:
+                return
+            keys = _get(session, f"{project_path}/ingestion_keys")
         except requests.RequestException:
-            logger.exception("Could not find an ingestion key to seed data with")
+            logger.exception("Could not check whether to seed data")
             return
         if not keys:
             return
@@ -84,7 +95,11 @@ def seed_data() -> None:
         },
     }
 
-    for path, payload in (("/notices", notice), ("/deploys", deploy)):
+    reports = [("/notices", notice)] if not has_faults else []
+    if not has_deploys:
+        reports.append(("/deploys", deploy))
+
+    for path, payload in reports:
         try:
             requests.post(
                 f"{REPORTING_API_URL}{path}",

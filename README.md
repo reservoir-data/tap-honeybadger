@@ -120,7 +120,7 @@ uv tool install --with tox-uv tox
 
 Run all tests:
 
-The tests sync from a real Honeybadger account, so set `TAP_HONEYBADGER_AUTH_TOKEN` first. Before the tests run, they report an error and a deployment to the account's first project, so the `faults`, `notices`, `affected_users` and `deploys` streams have data.
+The tests sync from a real Honeybadger account, so set `TAP_HONEYBADGER_AUTH_TOKEN` first. If the account's first project has no faults or no deploys yet, the tests report an error or a deployment to it first, so the `faults`, `notices`, `affected_users` and `deploys` streams have data.
 
 ```bash
 tox run-parallel
