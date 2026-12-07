@@ -17,9 +17,9 @@ Built with the [Meltano Tap SDK](https://sdk.meltano.com) for Singer Taps.
 ## Settings
 
 | Setting | Required | Default | Description |
-| :--------- | :------- | :------ | :---------------------------------------- |
-| auth_token | True | None | Honeybadger personal authentication token |
-| start_date | False | None | Earliest datetime to get data from |
+| :--------- | :------- | :------------------------------ | :----------------------------------------------------------------------------------------------- |
+| auth_token | True | None | Honeybadger API token: a personal token (`hbu_...`) or an account token (`hba_...`) with read scopes |
+| api_url | False | https://app.honeybadger.io/v3 | Base URL of the Honeybadger v3 API. Use `https://eu-app.honeybadger.io/v3` for accounts in the EU region. |
 
 ### Inherited Singer SDK Settings
 
@@ -44,7 +44,54 @@ A full list of supported settings and capabilities is available by running: `tap
 
 ### Source Authentication and Authorization
 
-A personal authentication token is available in the [Honeybadger user profile page](https://app.honeybadger.io/users/edit).
+The tap uses the [Honeybadger v3 API](https://docs.honeybadger.io/api/v3/), which takes an API token as a Bearer token:
+
+- A personal token (`hbu_...`) reads every account the user belongs to. Create one in the [user profile page](https://app.honeybadger.io/users/edit).
+- An account token (`hba_...`) reads a single account. Create one in the account settings.
+
+Give the token the read scopes of the streams you want to sync. Status page incidents need the `incidents:read` scope.
+
+The v3 API allows 360 requests per hour by default. When the tap hits the limit it waits for as long as the `Retry-After` header says, then retries.
+
+## Streams
+
+Stream schemas come from the [Honeybadger v3 OpenAPI document](https://docs.honeybadger.io/api/v3/openapi.json), bundled in `src/tap_honeybadger/openapi.json`.
+
+| Stream | Parent | Endpoint |
+| :---------------------- | :---------------------- | :------------------------------------------------------------------ |
+| `account` | | `/account` |
+| `account_members` | | `/account/members` |
+| `account_invitations` | | `/account/invitations` |
+| `projects` | | `/projects` |
+| `faults` | `projects` | `/projects/{project_id}/faults` |
+| `notices` | `faults` | `/projects/{project_id}/faults/{fault_id}/notices` |
+| `comments` | `faults` | `/projects/{project_id}/faults/{fault_id}/comments` |
+| `affected_users` | `faults` | `/projects/{project_id}/faults/{fault_id}/affected_users` |
+| `sites` | `projects` | `/projects/{project_id}/sites` |
+| `uptime_checks` | `sites` | `/projects/{project_id}/sites/{site_id}/checks` |
+| `outages` | `sites` | `/projects/{project_id}/sites/{site_id}/outages` |
+| `check_ins` | `projects` | `/projects/{project_id}/check_ins` |
+| `check_in_events` | `check_ins` | `/projects/{project_id}/check_ins/{check_in_id}/events` |
+| `deploys` | `projects` | `/projects/{project_id}/deploys` |
+| `environments` | `projects` | `/projects/{project_id}/environments` |
+| `ingestion_keys` | `projects` | `/projects/{project_id}/ingestion_keys` |
+| `integrations` | `projects` | `/projects/{project_id}/integrations` |
+| `dashboards` | `projects` | `/projects/{project_id}/dashboards` |
+| `alarms` | `projects` | `/projects/{project_id}/alarms` |
+| `alarm_history` | `alarms` | `/projects/{project_id}/alarms/{alarm_id}/history` |
+| `insights_streams` | `projects` | `/projects/{project_id}/streams` |
+| `teams` | | `/teams` |
+| `team_members` | `teams` | `/teams/{team_id}/members` |
+| `team_invitations` | `teams` | `/teams/{team_id}/invitations` |
+| `status_pages` | | `/status_pages` |
+| `status_page_incidents` | `status_pages` | `/status_pages/{status_page_id}/incidents` |
+| `incident_updates` | `status_page_incidents` | `/status_pages/{status_page_id}/incidents/{incident_id}/updates` |
+
+To update the bundled OpenAPI document:
+
+```bash
+curl -sSL https://docs.honeybadger.io/api/v3/openapi.json | python -m json.tool --indent 2 --no-ensure-ascii > src/tap_honeybadger/openapi.json
+```
 
 ## Usage
 
@@ -69,6 +116,8 @@ uv tool install --with tox-uv tox
 ### Create and Run Tests
 
 Run all tests:
+
+The tests sync from a real Honeybadger account, so set `TAP_HONEYBADGER_AUTH_TOKEN` first. Before the tests run, they report an error and a deployment to the account's first project, so the `faults`, `notices`, `affected_users` and `deploys` streams have data.
 
 ```bash
 tox run-parallel

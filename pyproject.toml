@@ -24,7 +24,6 @@ dynamic = [
   "version",
 ]
 dependencies = [
-  "requests>=2,<3",
   "singer-sdk~=0.55.0a1",
 ]
 [project.license]
@@ -50,6 +49,7 @@ dev = [
 ]
 testing = [
   "pytest>=9",
+  "requests>=2,<3",
   "singer-sdk[testing]",
 ]
 typing = [
@@ -82,6 +82,7 @@ ignore = [
 ]
 per-file-ignores."tests/*" = [
   "ANN201", # missing-return-type-public-function
+  "D103",   # undocumented-public-function
   "S101",   # assert
   "SLF001", # private-member-access
 ]

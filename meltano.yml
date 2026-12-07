@@ -25,8 +25,13 @@ plugins:
     - name: auth_token
       kind: string
       label: Auth Token
-      description: The Honeybadger personal authentication token.
+      description: Honeybadger API token, a personal (`hbu_...`) or account (`hba_...`) token.
       sensitive: true
+    - name: api_url
+      kind: string
+      label: API URL
+      description: Base URL of the Honeybadger v3 API.
+      value: https://app.honeybadger.io/v3
 
     repo: https://github.com/reservoir-data/tap-honeybadger
   loaders:
