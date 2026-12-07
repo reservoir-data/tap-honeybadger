@@ -49,7 +49,7 @@ dev = [
 ]
 testing = [
   "pytest>=9",
-  "requests>=2,<3",
+  "requests>=2",
   "singer-sdk[testing]",
 ]
 typing = [
