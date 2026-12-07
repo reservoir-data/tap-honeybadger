@@ -45,15 +45,25 @@ def tap() -> TapHoneybadger:
     ("links", "expected"),
     [
         pytest.param(
-            {"next": "/v3/projects?page=2", "prev": None}, "/v3/projects?page=2", id="next"
+            {"next": "/v3/projects?page=2", "prev": None},
+            "/v3/projects?page=2",
+            id="next",
         ),
         pytest.param(
             {"older": "/v3/x/deploys?before=abc", "newer": None},
             "/v3/x/deploys?before=abc",
             id="older",
         ),
-        pytest.param({"next": None}, None, id="last-page"),
-        pytest.param(None, None, id="no-links"),
+        pytest.param(
+            {"next": None},
+            None,
+            id="last-page",
+        ),
+        pytest.param(
+            None,
+            None,
+            id="no-links",
+        ),
     ],
 )
 def test_paginator(links: dict[str, str | None] | None, expected: str | None) -> None:
@@ -64,8 +74,16 @@ def test_paginator(links: dict[str, str | None] | None, expected: str | None) ->
 @pytest.mark.parametrize(
     ("headers", "expected"),
     [
-        pytest.param({"Retry-After": "30"}, 30, id="retry-after-seconds"),
-        pytest.param({"Retry-After": "Fri, 15 Jan 2027 08:00:30 GMT"}, 30, id="retry-after-date"),
+        pytest.param(
+            {"Retry-After": "30"},
+            30,
+            id="retry-after-seconds",
+        ),
+        pytest.param(
+            {"Retry-After": "Fri, 15 Jan 2027 08:00:30 GMT"},
+            30,
+            id="retry-after-date",
+        ),
         pytest.param(
             {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": str(int(NOW) + 90)},
             90,
@@ -110,7 +128,8 @@ def test_wait_generator_uses_retry_after(tap: TapHoneybadger) -> None:
     wait = stream.backoff_wait_generator()
     wait.send(None)
     limited = make_response(
-        headers={"Retry-After": str(RETRY_AFTER)}, status=HTTPStatus.TOO_MANY_REQUESTS
+        headers={"Retry-After": str(RETRY_AFTER)},
+        status=HTTPStatus.TOO_MANY_REQUESTS,
     )
     assert wait.send(RetriableAPIError("rate limited", limited)) == RETRY_AFTER
     failed = make_response(status=HTTPStatus.BAD_GATEWAY)
