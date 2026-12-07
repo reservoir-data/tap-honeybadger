@@ -1,0 +1,386 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "description"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "state"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "query"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "stream_ids"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "evaluation_period"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "lookback_lag"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "trigger_config"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "error"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_checked_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "next_check_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "updated_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An Insights alarm: a BadgerQL query run on a schedule over a project's streams, which notifies its integrations when the result crosses the trigger.\n",
+    "properties": {
+      "created_at": {
+        "description": "When the alarm was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "description": "Alarm description",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "error": {
+        "description": "Error message if the alarm is in an error state",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "evaluation_period": {
+        "description": "Window each evaluation covers, as a compact duration. The API rejects a spelled-out interval like `5 minutes`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "last_checked_at": {
+        "description": "When the alarm was last evaluated",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "lookback_lag": {
+        "description": "How far behind now the window ends, allowing for ingestion delay. Same compact duration format as `evaluation_period`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Alarm name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "next_check_at": {
+        "description": "When the alarm will next be evaluated",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this alarm belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "description": "BadgerQL run on each check, as the text a create or update sent.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "description": "Current alarm state",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "stream_ids": {
+        "description": "Associated stream identifiers",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "trigger_config": {
+        "anyOf": [
+          {
+            "description": "What turns the alarm on. Sent whole: on update, a `trigger_config` replaces the stored one rather than merging into it.\n",
+            "example": {
+              "config": {
+                "operator": "gt",
+                "value": 10
+              },
+              "type": "alert_result_count"
+            },
+            "properties": {
+              "config": {
+                "description": "The comparison against the query's result that fires the trigger",
+                "properties": {
+                  "operator": {
+                    "description": "How the query's result is compared with `value`: greater than, greater than or equal, less than, less than or equal, equal, or not equal.\n",
+                    "example": "gt",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "description": "Threshold to compare against. `alert_result_count` takes a whole number >= 0.",
+                    "example": 10,
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "operator",
+                  "value"
+                ],
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "type": {
+                "description": "`alert_result_count` compares the number of results the query returns.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "config"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "What turns the alarm on; null if the stored alarm has none. Updates replace the whole object.\n"
+      },
+      "updated_at": {
+        "description": "When the alarm was last updated",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "name",
+      "description",
+      "state",
+      "query",
+      "stream_ids",
+      "evaluation_period",
+      "lookback_lag",
+      "trigger_config",
+      "error",
+      "last_checked_at",
+      "next_check_at",
+      "created_at",
+      "updated_at",
+      "links"
+    ],
+    "type": "object"
+  },
+  "stream": "alarms",
+  "tap_stream_id": "alarms"
+}

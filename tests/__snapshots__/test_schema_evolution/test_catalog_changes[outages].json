@@ -1,0 +1,186 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "site_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "down_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "up_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "status"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "reason"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "headers"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "duration_seconds"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An uptime outage period",
+    "properties": {
+      "created_at": {
+        "description": "When the outage record was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "down_at": {
+        "description": "When the site went down",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "duration_seconds": {
+        "description": "Duration of the outage in seconds",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "headers": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Response headers of the failing check",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "id": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "reason": {
+        "description": "Why the check failed",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "site_id": {
+        "description": "Identifier of the site",
+        "format": "uuid",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "description": "HTTP status of the check that went down",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "up_at": {
+        "description": "When the site came back up, or null while it is still down",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "site_id",
+      "down_at",
+      "status",
+      "reason",
+      "headers",
+      "created_at",
+      "up_at",
+      "duration_seconds"
+    ],
+    "type": "object"
+  },
+  "stream": "outages",
+  "tap_stream_id": "outages"
+}

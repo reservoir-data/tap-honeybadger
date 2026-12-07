@@ -20,6 +20,8 @@ TIMEOUT = 30
 
 logger = logging.getLogger(__name__)
 
+pytest_plugins = "pytester"
+
 
 def _get(session: requests.Session, path: str) -> list[dict[str, str]]:
     response = session.get(f"{DEFAULT_API_URL}{path}", timeout=TIMEOUT)

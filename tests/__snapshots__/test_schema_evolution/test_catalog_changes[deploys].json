@@ -1,0 +1,186 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "environment"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "revision"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "repository"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "local_username"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A deploy event",
+    "properties": {
+      "created_at": {
+        "description": "When the deploy was recorded",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "environment": {
+        "description": "Deploy environment; null when the deploy named none",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "local_username": {
+        "description": "Username of the person who triggered the deploy",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this deploy belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "repository": {
+        "description": "Source control repository",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "revision": {
+        "description": "Source control revision",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "environment",
+      "revision",
+      "repository",
+      "local_username",
+      "created_at",
+      "links"
+    ],
+    "type": "object"
+  },
+  "stream": "deploys",
+  "tap_stream_id": "deploys"
+}

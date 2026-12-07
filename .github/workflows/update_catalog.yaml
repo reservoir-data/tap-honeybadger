@@ -1,0 +1,92 @@
+name: Update Catalog for Honeybadger
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  schedule:
+  # On Fridays
+  - cron: '0 12 * * 5'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_COLOR: "1"
+  # renovate: datasource=pypi depName=llm
+  LLM_VERSION: 0.37.1
+  # renovate: datasource=pypi depName=llm-github-models
+  LLM_GITHUB_MODELS_VERSION: 0.18.0
+  # renovate: datasource=pypi depName=uv
+  UV_VERSION: 0.13.7
+
+jobs:
+  update_openapi_specification:
+    name: Update Catalog
+    runs-on: ubuntu-26.04
+    permissions:
+      models: read  # Required by llm-github-models
+    steps:
+    - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      id: generate-token
+      with:
+        permission-contents: write
+        permission-pull-requests: write
+        client-id: ${{ vars.RESERVOIR_GITHUB_APP_ID }}
+        private-key: ${{ secrets.RESERVOIR_GITHUB_APP_PKEY }}
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      with:
+        version: ${{ env.UV_VERSION }}
+    - run: uv run scripts/update_catalog.py
+    - run: uv run pytest --snapshot-update tests/test_schema_evolution.py
+    - id: check_snapshot_changes
+      continue-on-error: true
+      run: git diff --quiet tests/__snapshots__
+    - name: Install LLM with GitHub Models
+      if: steps.check_snapshot_changes.outcome == 'failure'
+      run: uv tool install --with llm-github-models=="${LLM_GITHUB_MODELS_VERSION}" --with llm=="${LLM_VERSION}" llm
+    - name: Review catalog changes
+      if: steps.check_snapshot_changes.outcome == 'failure'
+      id: review-catalog-changes
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        WORKSPACE_PATH: ${{ github.workspace }}
+      run: |
+        SYSTEM_PROMPT=$(cat "$WORKSPACE_PATH"/.github/prompts/update_catalog_prompt.txt)
+        GENERATED_CONTENT=$(git --no-pager diff -p --no-color HEAD tests/__snapshots__ | llm prompt -m github/gpt-4o-mini -s "$SYSTEM_PROMPT")
+
+        PR_TITLE=$(echo "$GENERATED_CONTENT" | head -n 1)
+        PR_BODY=$(echo "$GENERATED_CONTENT" | tail -n +3)
+
+        {
+            echo 'title<<EOF'
+            echo "$PR_TITLE"
+            echo 'EOF'
+        } >> "$GITHUB_OUTPUT"
+
+        {
+            echo 'body<<EOF'
+            echo "$PR_BODY"
+            echo 'EOF'
+        } >> "$GITHUB_OUTPUT"
+
+        {
+            echo 'commit_message<<EOF'
+            echo "$PR_TITLE"
+            echo 'EOF'
+        } >> "$GITHUB_OUTPUT"
+    - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+      # zizmor: ignore[superfluous-actions]
+      if: steps.check_snapshot_changes.outcome == 'failure'
+      with:
+        title: ${{ steps.review-catalog-changes.outputs.title }}
+        commit-message: ${{ steps.review-catalog-changes.outputs.commit_message }}
+        body: ${{ steps.review-catalog-changes.outputs.body }}
+        token: ${{ steps.generate-token.outputs.token }}
+        sign-commits: true
+        signoff: true

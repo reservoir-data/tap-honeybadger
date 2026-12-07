@@ -1,0 +1,323 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "slug"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "schedule_type"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "state"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "reported_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "expected_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "missed_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "grace_period"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "report_url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "cron_schedule"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "cron_timezone"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "report_period"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A check-in monitor for a scheduled job. The job requests the check-in's report URL each time it runs, and Honeybadger alerts when a report doesn't arrive on schedule.\n",
+    "properties": {
+      "created_at": {
+        "description": "When the check-in was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cron_schedule": {
+        "description": "Cron expression (for cron schedule type)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cron_timezone": {
+        "description": "Timezone for cron schedule, as the web app names time zones. `UTC` on a simple check-in.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "expected_at": {
+        "description": "When the next report is expected",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "grace_period": {
+        "description": "How long after the expected time before the check-in is missing. A duration such as `5 minutes`, `1 hour 30 minutes` or `01:30:00`. Returned in long form: `1 week` comes back as `7 days`, and zero as `00:00:00`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "missed_count": {
+        "description": "Number of consecutive missed reports",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Display name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this check-in belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "report_period": {
+        "description": "How often a report is expected, for `simple` schedules. Same format as `grace_period`. Null for `cron` schedules, which use `cron_schedule`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "report_url": {
+        "description": "URL to ping when the task completes",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reported_at": {
+        "description": "When the last report was received",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "schedule_type": {
+        "default": "simple",
+        "description": "`simple` expects a report every `report_period`. `cron` expects reports on a cron schedule and requires `cron_schedule`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "slug": {
+        "description": "URL-safe identifier",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "description": "Current check-in state",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "schedule_type",
+      "links",
+      "name",
+      "slug",
+      "state",
+      "reported_at",
+      "expected_at",
+      "missed_count",
+      "grace_period",
+      "report_url",
+      "cron_timezone",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "check_ins",
+  "tap_stream_id": "check_ins"
+}

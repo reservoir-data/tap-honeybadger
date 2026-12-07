@@ -1,0 +1,111 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "notifications"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An environment a project's errors are reported from, such as production or staging, and whether errors from it send notifications.\n",
+    "properties": {
+      "created_at": {
+        "description": "When the environment was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "description": "Environment name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "notifications": {
+        "description": "Whether notifications fire for this environment.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this environment belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "name",
+      "notifications",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "environments",
+  "tap_stream_id": "environments"
+}

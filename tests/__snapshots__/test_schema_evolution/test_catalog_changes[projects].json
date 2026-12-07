@@ -1,0 +1,395 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "account_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "name"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "active"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "disable_public_links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "environments"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "resolve_errors_on_deploy"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "user_url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "source_url"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "user_search_field"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "asana_workspace_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "customer_throttle"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "language"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "fault_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "unresolved_fault_count"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "last_notice_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "earliest_notice_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "purge_days"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "A Honeybadger project: one application or service. Errors, Insights data, uptime sites, check-ins, deploys and integrations all belong to a project.\n",
+    "properties": {
+      "account_id": {
+        "description": "ID of the account this project belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "active": {
+        "description": "Whether the project is active",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "asana_workspace_id": {
+        "description": "Asana workspace used by the project's Asana integration",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the project was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "customer_throttle": {
+        "description": "Notices accepted per minute before throttling kicks in",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "disable_public_links": {
+        "description": "Whether public error links are disabled",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "earliest_notice_at": {
+        "description": "The start of the retention window: now minus the project's `purge_days` (or the account's retention when unset), at most 180 days. Computed on each read, so it moves forward with the clock.\n",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "environments": {
+        "description": "List of environment names seen in this project",
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "fault_count": {
+        "description": "Total number of faults (errors) in this project",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "language": {
+        "description": "Primary programming language",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "last_notice_at": {
+        "description": "When the last error was received",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "name": {
+        "description": "Project name",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "purge_days": {
+        "description": "Data retention period in days",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "resolve_errors_on_deploy": {
+        "description": "Whether recording a deploy resolves every open fault",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "source_url": {
+        "description": "Template linking a backtrace line to your source host. `[file]` and `[line]` are substituted.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unresolved_fault_count": {
+        "description": "Number of unresolved faults",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "user_search_field": {
+        "description": "Context key identifying the affected user, when it is not in the default `context.user_email` or `context.user_id`.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "user_url": {
+        "description": "Template linking a fault's affected user into your own system. `[user_id]` and `[user_email]` are substituted.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "account_id",
+      "name",
+      "asana_workspace_id",
+      "active",
+      "links",
+      "disable_public_links",
+      "environments",
+      "language",
+      "resolve_errors_on_deploy",
+      "user_url",
+      "source_url",
+      "user_search_field",
+      "customer_throttle",
+      "fault_count",
+      "unresolved_fault_count",
+      "last_notice_at",
+      "earliest_notice_at",
+      "purge_days",
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "projects",
+  "tap_stream_id": "projects"
+}

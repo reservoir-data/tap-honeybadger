@@ -51,6 +51,7 @@ testing = [
   "pytest>=9",
   "requests>=2",
   "singer-sdk[testing]",
+  "syrupy>=5.1",
 ]
 typing = [
   "mypy>=2.1",
@@ -136,7 +137,7 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "src" ] ]
+commands = [ [ "deptry", "src", "scripts" ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 base_python_file = [ ".python-version" ]

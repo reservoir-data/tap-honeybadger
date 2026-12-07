@@ -1,0 +1,383 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "status_page_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "title"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "retro_should_notify"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "retro_notify_message"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "build_type"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "current_status"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "current_severity"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "start_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "closed_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "updated_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "updates"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An incident on a status page. An incident is a container for a thread of updates: the prose lives on each update, and `current_status`, `current_severity` and `closed_at` are derived from them and are never writable.",
+    "properties": {
+      "build_type": {
+        "description": "How the incident was opened. `current` is happening now, `retroactive` records something already over, `scheduled_maintenance` is planned. Only a scheduled_maintenance incident may have updates starting in the future.\n",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "closed_at": {
+        "description": "When the incident closed, or null while it is open. Derived from the updates: it is set once an update reaches resolved or maintenance_complete.",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "created_at": {
+        "description": "When the incident was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "current_severity": {
+        "anyOf": [
+          {
+            "description": "An incident's severity.",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Severity of the update in effect now. Derived from the updates."
+      },
+      "current_status": {
+        "anyOf": [
+          {
+            "description": "An incident's status.",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Status of the update in effect now. Derived from the updates."
+      },
+      "id": {
+        "type": "string"
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "retro_notify_message": {
+        "description": "The announcement sent when `retro_should_notify` is true",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "retro_should_notify": {
+        "description": "For a retroactive incident, whether to announce it once on the status page's connected accounts",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "start_at": {
+        "description": "When the incident starts. Derived from the updates.",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status_page_id": {
+        "description": "ID of the status page",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "description": "Incident title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updated_at": {
+        "description": "When the incident was last updated",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updates": {
+        "description": "The incident's thread, newest first. Always at least one update.",
+        "items": {
+          "description": "An update to a status page incident. The incident's prose lives here, and its `current_status`, `current_severity` and `closed_at` are derived from its updates.",
+          "properties": {
+            "created_at": {
+              "description": "When the update was posted",
+              "format": "date-time",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "incident_id": {
+              "description": "ID of the incident",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "message": {
+              "description": "The update's prose",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notified_at": {
+              "description": "When the announcement was sent",
+              "format": "date-time",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "severity": {
+              "description": "An incident's severity.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "should_notify": {
+              "description": "Whether the update is announced on the status page's connected accounts",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "start_at": {
+              "description": "When the update takes effect. A future time schedules it.",
+              "format": "date-time",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "description": "An incident's status.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "updated_at": {
+              "description": "When the update was last changed",
+              "format": "date-time",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "incident_id",
+            "status",
+            "severity"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "status_page_id",
+      "title",
+      "build_type",
+      "retro_should_notify",
+      "retro_notify_message",
+      "updates",
+      "links"
+    ],
+    "type": "object"
+  },
+  "stream": "status_page_incidents",
+  "tap_stream_id": "status_page_incidents"
+}

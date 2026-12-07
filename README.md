@@ -87,11 +87,14 @@ Stream schemas come from the [Honeybadger v3 OpenAPI document](https://docs.hone
 | `status_page_incidents` | `status_pages` | `/status_pages/{status_page_id}/incidents` |
 | `incident_updates` | `status_page_incidents` | `/status_pages/{status_page_id}/incidents/{incident_id}/updates` |
 
-To update the bundled OpenAPI document:
+To update the bundled OpenAPI document and the catalog snapshots in `tests/__snapshots__`:
 
 ```bash
-curl -sSL https://docs.honeybadger.io/api/v3/openapi.json | python -m json.tool --indent 2 --no-ensure-ascii > src/tap_honeybadger/openapi.json
+uv run scripts/update_catalog.py
+uv run pytest --snapshot-update tests/test_schema_evolution.py
 ```
+
+The [Update Catalog](.github/workflows/update_catalog.yaml) workflow does this every Friday, and opens a pull request if the catalog changed.
 
 ## Usage
 

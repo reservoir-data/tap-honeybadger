@@ -1,0 +1,128 @@
+{
+  "key_properties": [
+    "site_id",
+    "created_at",
+    "location"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "duration"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "location"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "up"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "site_id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "site_id",
+          "created_at",
+          "location"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An individual uptime check result",
+    "properties": {
+      "created_at": {
+        "description": "When the check was performed",
+        "format": "date-time",
+        "type": "string"
+      },
+      "duration": {
+        "description": "Response time in whole milliseconds",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "location": {
+        "anyOf": [
+          {
+            "description": "A location uptime checks run from.",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Monitoring location that performed the check"
+      },
+      "project_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "site_id": {
+        "type": "string"
+      },
+      "up": {
+        "description": "Whether the site was up",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "created_at"
+    ],
+    "type": "object"
+  },
+  "stream": "uptime_checks",
+  "tap_stream_id": "uptime_checks"
+}

@@ -1,0 +1,317 @@
+{
+  "key_properties": [
+    "id"
+  ],
+  "metadata": [
+    {
+      "breadcrumb": [
+        "properties",
+        "id"
+      ],
+      "metadata": {
+        "inclusion": "automatic"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "project_id"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "title"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "widgets"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "is_default"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "shared"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "default_ts"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "created_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "updated_at"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "links",
+        "properties",
+        "web"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [],
+      "metadata": {
+        "inclusion": "available",
+        "selected": true,
+        "selected-by-default": true,
+        "table-key-properties": [
+          "id"
+        ]
+      }
+    }
+  ],
+  "replication_method": "FULL_TABLE",
+  "schema": {
+    "description": "An Insights dashboard: a project's grid of widgets charting queries, errors, uptime, check-ins, deploys and alarms.\n",
+    "properties": {
+      "created_at": {
+        "description": "When the dashboard was created",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default_ts": {
+        "description": "Default time range for the dashboard",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "is_default": {
+        "description": "Whether this is the default dashboard",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "links": {
+        "description": "Links into the Honeybadger web UI",
+        "properties": {
+          "web": {
+            "description": "The resource's page in the Honeybadger web UI, as an absolute URL. Resources without a page, such as outages, don't have `links`. For a project provisioned through Heroku, error, notice and comment links go through Heroku's single sign-on.\n",
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "web"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "project_id": {
+        "description": "ID of the project this dashboard belongs to",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "shared": {
+        "description": "Whether the dashboard is shared with all team members",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "title": {
+        "description": "Dashboard title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updated_at": {
+        "description": "When the dashboard was last updated",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "widgets": {
+        "description": "The dashboard's widgets, in the order they were written and in the same shape a write accepts, including `config.streams` as stream slugs.\n",
+        "items": {
+          "description": "A widget on an Insights dashboard. Responses leave out empty values (null, \"\", [], {}); false and 0 are kept. A widget written without an `id` gets a generated one, and its `grid` is merged into the default {x: 0, y: 0, w: 12, h: 3}.\n",
+          "properties": {
+            "config": {
+              "additionalProperties": true,
+              "description": "Type-specific configuration. Its fields depend on `type`; the DashboardWidgetConfig schema for each type lists them.\n",
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "grid": {
+              "additionalProperties": false,
+              "description": "Position and size on the dashboard grid.",
+              "properties": {
+                "h": {
+                  "minimum": 1,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "w": {
+                  "minimum": 1,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "x": {
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "y": {
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "id": {
+              "description": "Kept as sent, or generated when left out. Send it back on update to keep the widget.\n",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "presentation": {
+              "additionalProperties": false,
+              "description": "Display-only chrome.",
+              "properties": {
+                "subtitle": {
+                  "maxLength": 255,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "maxLength": 255,
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": {
+              "description": "Which kind of widget, and therefore which config shape applies.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "project_id",
+      "title",
+      "links",
+      "default_ts",
+      "widgets",
+      "is_default",
+      "shared",
+      "created_at",
+      "updated_at"
+    ],
+    "type": "object"
+  },
+  "stream": "dashboards",
+  "tap_stream_id": "dashboards"
+}
