@@ -39,12 +39,17 @@ def seed_data() -> None:
     if not token:
         return
 
+    # Seeding is best-effort: a failure here must not fail the tests
     with requests.Session() as session:
         session.headers["Authorization"] = f"Bearer {token}"
-        projects = _get(session, "/projects")
-        if not projects:
+        try:
+            projects = _get(session, "/projects")
+            keys = (
+                _get(session, f"/projects/{projects[0]['id']}/ingestion_keys") if projects else []
+            )
+        except requests.RequestException:
+            logger.exception("Could not find an ingestion key to seed data with")
             return
-        keys = _get(session, f"/projects/{projects[0]['id']}/ingestion_keys")
         if not keys:
             return
 
@@ -77,7 +82,6 @@ def seed_data() -> None:
         },
     }
 
-    # Seeding is best-effort: a failure here must not fail the tests
     for path, payload in (("/notices", notice), ("/deploys", deploy)):
         try:
             requests.post(
