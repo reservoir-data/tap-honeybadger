@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 import os
 import platform
+import time
 from typing import Any
 
 import pytest
@@ -17,6 +18,10 @@ from tap_honeybadger.client import DEFAULT_API_URL
 
 REPORTING_API_URL = "https://api.honeybadger.io/v1"
 TIMEOUT = 30
+
+#: Honeybadger keeps notices for 15 days on its free plan. Tests run weekly, so report
+#: a new one well before the last one is purged.
+MAX_NOTICE_AGE = 5 * 24 * 60 * 60
 
 logger = logging.getLogger(__name__)
 
@@ -36,10 +41,13 @@ def _get(
 
 @pytest.fixture(scope="session", autouse=True)
 def seed_data() -> None:
-    """Report an error and a deployment, if the account has none yet.
+    """Report an error and a deployment, if the account has no recent ones.
 
-    This gives the fault and deploy streams data to test. It reports only what is
-    missing, so the data is seeded once, and again only if Honeybadger purges it.
+    This gives the fault and deploy streams data to test. A fault outlives its
+    notices, which Honeybadger purges after the retention period, so an error is
+    reported again unless a fault occurred recently. A deployment is reported only if
+    there is none.
+
     Honeybadger processes reports asynchronously, so they may only show up in the
     next test run.
     """
@@ -55,9 +63,16 @@ def seed_data() -> None:
             if not projects:
                 return
             project_path = f"/projects/{projects[0]['id']}"
-            has_faults = bool(_get(session, f"{project_path}/faults", {"per_page": 1}))
+            occurred_after = int(time.time()) - MAX_NOTICE_AGE
+            has_recent_faults = bool(
+                _get(
+                    session,
+                    f"{project_path}/faults",
+                    {"per_page": 1, "occurred_after": occurred_after},
+                )
+            )
             has_deploys = bool(_get(session, f"{project_path}/deploys", {"limit": 1}))
-            if has_faults and has_deploys:
+            if has_recent_faults and has_deploys:
                 return
             keys = _get(session, f"{project_path}/ingestion_keys")
         except requests.RequestException:
@@ -95,7 +110,7 @@ def seed_data() -> None:
         },
     }
 
-    reports = [("/notices", notice)] if not has_faults else []
+    reports = [("/notices", notice)] if not has_recent_faults else []
     if not has_deploys:
         reports.append(("/deploys", deploy))
 
